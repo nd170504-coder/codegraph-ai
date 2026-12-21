@@ -1,0 +1,31 @@
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Java
+**/target/
+
+# Frontend
+**/node_modules/
+**/dist/
+
+# Python
+**/.venv/
+**/__pycache__/
+**/.pytest_cache/
+*.py[cod]
+
+# Local configuration
+.env
+.env.*
+!.env.example
+
+# Runtime data
+/data/
+/models/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,15 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  font-family: system-ui, sans-serif;
+  color: #18212f;
+  background: #f8fafc;
+}
+
+main {
+  padding: 24px;
+}
