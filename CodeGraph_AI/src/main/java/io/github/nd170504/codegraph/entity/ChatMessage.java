@@ -7,6 +7,8 @@ import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "chat_messages", uniqueConstraints = {
@@ -19,6 +21,10 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 @Builder
 public class ChatMessage {
+
+    @OneToMany(mappedBy = "message", cascade = CascadeType.REMOVE)
+    @Builder.Default
+    private List<MessageReference> references = new ArrayList<>();
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)

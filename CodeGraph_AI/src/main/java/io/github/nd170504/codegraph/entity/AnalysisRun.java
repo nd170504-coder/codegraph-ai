@@ -6,6 +6,8 @@ import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "analysis_runs")
@@ -15,6 +17,10 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 @Builder
 public class AnalysisRun {
+
+    @OneToMany(mappedBy = "analysisRun", cascade = CascadeType.REMOVE)
+    @Builder.Default
+    private List<ChatSession> chatSessions = new ArrayList<>();
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)

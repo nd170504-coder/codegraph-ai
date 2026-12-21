@@ -29,6 +29,9 @@ server:
   port: ${SERVER_PORT:8080}
 
 app:
+  repositories:
+    local-root: ${REPOSITORY_LOCAL_ROOT:./repositories}
+    allowed-remote-hosts: ${REPOSITORY_ALLOWED_REMOTE_HOSTS:github.com,gitlab.com,bitbucket.org}
   jwt:
     secret: ${JWT_SECRET}
     issuer: ${JWT_ISSUER}

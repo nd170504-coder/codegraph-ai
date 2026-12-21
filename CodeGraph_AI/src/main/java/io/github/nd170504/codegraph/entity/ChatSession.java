@@ -6,6 +6,8 @@ import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "chat_sessions")
@@ -15,6 +17,10 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 @Builder
 public class ChatSession {
+
+    @OneToMany(mappedBy = "session", cascade = CascadeType.REMOVE)
+    @Builder.Default
+    private List<ChatMessage> messages = new ArrayList<>();
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
