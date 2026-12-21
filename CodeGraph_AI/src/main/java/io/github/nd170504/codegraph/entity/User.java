@@ -22,7 +22,7 @@ public class User {
     @Column(name = "user_id")
     private String id;
 
-    @Column(name = "email")
+    @Column(name = "email", nullable = false, unique = true)
     private String email;
 
     @Column(name = "password_hash")
